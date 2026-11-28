@@ -202,6 +202,17 @@ def _make_minimal_config(tmp_path, domain_config=None):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("overrides, expected_threshold", [("", 0.6), ("relevance_threshold: 0.4\n", 0.4)])
+async def test_relevance_threshold_default_and_override(tmp_path, overrides, expected_threshold):
+    config_path = tmp_path / "config.yaml"
+    config_path.write_text(overrides)
+    agent = BaseResearchAgent(agent_id="test", bus_url="http://test", config_path=str(config_path))
+    await agent._setup()
+
+    assert agent.relevance.threshold == expected_threshold
+
+
+@pytest.mark.asyncio
 async def test_domain_rules_injected_into_synthesizer(tmp_path):
     """When DomainConfig has rules, they should be appended to the
     synthesizer's SYSTEM_PROMPT at setup time."""

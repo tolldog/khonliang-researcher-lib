@@ -43,7 +43,7 @@ from khonliang_researcher.engines import (
     WebFetchEngine,
     WebSearchEngine,
 )
-from khonliang_researcher.relevance import RelevanceScorer
+from khonliang_researcher.relevance import DEFAULT_THRESHOLD, RelevanceScorer
 from khonliang_researcher.synthesizer import BaseSynthesizer
 
 logger = logging.getLogger(__name__)
@@ -129,7 +129,7 @@ class BaseResearchAgent(BaseAgent):
             targets=config.get("projects", {}),
             ollama_url=config.get("ollama_url", "http://localhost:11434"),
             model=models.get("embedder", "nomic-embed-text"),
-            threshold=config.get("relevance_threshold", 0.3),
+            threshold=float(config.get("relevance_threshold", DEFAULT_THRESHOLD)),
         )
 
         # Synthesizer — augment SYSTEM_PROMPT with domain rules if configured
